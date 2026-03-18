@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Segmentation</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Customer Segmentation App</h2>
+
+<input type="number" id="income" placeholder="Annual Income">
+<input type="number" id="score" placeholder="Spending Score">
+
+<br>
+
+<button onclick="predict()">Predict</button>
+
+<h3 id="result"></h3>
+
+<script>
+async function predict() {
+    let income = document.getElementById("income").value;
+    let score = document.getElementById("score").value;
+
+    let response = await fetch(`/predict?income=${income}&score=${score}`);
+    let data = await response.json();
+
+    document.getElementById("result").innerText = 
+        "Cluster: " + data.cluster;
+}
+</script>
+
+</body>
+</html>
